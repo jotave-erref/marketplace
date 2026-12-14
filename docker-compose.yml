@@ -1,0 +1,56 @@
+services:
+  registration-database:
+    image: mysql:9.0
+    container_name: marketplace-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${REGISTRATION_DB_ROOT_PASSWORD:?Defina a senha root de registration}
+      MYSQL_DATABASE: registration
+      MYSQL_USER: ${REGISTRATION_DB_USER:?Defina o usuario de registration}
+      MYSQL_PASSWORD: ${REGISTRATION_DB_PASSWORD:?Defina a senha de registration}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 5
+      interval: 5s
+
+  catalog-database:
+    image: mysql:9.0
+    container_name: catalog-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CATALOG_DB_ROOT_PASSWORD:?Defina a senha root de catalog}
+      MYSQL_DATABASE: catalog
+      MYSQL_USER: ${CATALOG_DB_USER:?Defina o usuario de catalog}
+      MYSQL_PASSWORD: ${CATALOG_DB_PASSWORD:?Defina a senha de catalog}
+    ports:
+      - "3307:3306"
+    volumes:
+      - catalog_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      timeout: 5s
+      retries: 5
+      interval: 5s
+
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  mysql_data:
+  catalog_data:
+  mongodb_data:
