@@ -17,11 +17,11 @@ public class EventListener {
 
     @PostUpdate
     public void onEventUpdated(Object entity) {
-        logger.info("Event updated via @PostPersist: " + entity.toString());
+        logger.info("Event updated via @PostUpdate: " + entity.toString());
     }
 
     @PostRemove
     public void onEventDeleted(Object entity) {
-        logger.info("Event deleted via @PostPersist: " + entity.toString());
+        logger.info("Event deleted via @PostRemove: " + entity.toString());
     }
 }

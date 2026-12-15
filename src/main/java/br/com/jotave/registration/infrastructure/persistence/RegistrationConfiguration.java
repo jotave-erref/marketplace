@@ -74,4 +74,6 @@ public class RegistrationConfiguration {
         return new JpaTransactionManager(emf.getObject());
     }
 
+
+
 }
